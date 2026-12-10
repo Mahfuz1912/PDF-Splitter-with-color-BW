@@ -6,6 +6,7 @@ import { translations } from "@/lib/i18n/translations.js";
 import { validatePdfFile, MAX_FILE_BYTES, LARGE_FILE_WARNING_BYTES } from "@/lib/utils/fileValidation.js";
 import { formatFileSize } from "@/lib/utils/formatFileSize.js";
 import { sanitizeFilename, getBaseFilename, buildOutputFilenames } from "@/lib/utils/filename.js";
+import { parsePageRangeInput, formatPageSelectionInput } from "@/lib/utils/pageRange.js";
 import { CLASSIFICATION_PRESETS } from "@/lib/pdf/classificationConfig.js";
 import { PDF_OPS } from "@/lib/pdf/imageDetector.js";
 import {
@@ -43,10 +44,25 @@ test("filename utilities sanitize unsafe characters and build color/bw split nam
   assert.deepEqual(buildOutputFilenames("EEE_Lab_Report.pdf"), {
     colorPagesFilename: "EEE_Lab_Report_color-pages.pdf",
     bwPagesFilename: "EEE_Lab_Report_bw-pages.pdf",
+    customPagesFilename: "EEE_Lab_Report_custom-pages.pdf",
   });
 });
 
-test("validatePdfFile accepts valid PDFs and rejects invalid ones", async () => {
+test("pageRange utilities parse ranges, deduplicate, reject invalid inputs, and format selections", () => {
+  assert.deepEqual(parsePageRangeInput("1-3, 5, 3-4, 8", 10), {
+    valid: true,
+    pageNumbers: [1, 2, 3, 4, 5, 8],
+    error: null,
+  });
+
+  assert.equal(parsePageRangeInput("0, 2", 10).valid, false);
+  assert.equal(parsePageRangeInput("8-4", 10).valid, false);
+  assert.equal(parsePageRangeInput("12", 10).valid, false);
+  assert.equal(parsePageRangeInput("abc", 10).valid, false);
+  assert.equal(formatPageSelectionInput([8, 1, 2, 3, 5, 9, 10]), "1-3, 5, 8-10");
+});
+
+test("validatePdfFile accepts valid PDFs and rejects invalid ones (including Word files)", async () => {
   const valid = await validatePdfFile(makeMockFile());
   assert.equal(valid.valid, true);
   assert.equal(valid.warning, null);
@@ -56,6 +72,10 @@ test("validatePdfFile accepts valid PDFs and rejects invalid ones", async () => 
   );
   assert.equal(largeValid.valid, true);
   assert.match(largeValid.warning, /Large PDF/i);
+
+  const docxReject = await validatePdfFile(makeMockFile({ name: "report.docx" }));
+  assert.equal(docxReject.valid, false);
+  assert.match(docxReject.error, /Save As.*PDF/i);
 
   assert.equal((await validatePdfFile(makeMockFile({ name: "photo.png" }))).valid, false);
   assert.equal((await validatePdfFile(makeMockFile({ type: "image/jpeg" }))).valid, false);

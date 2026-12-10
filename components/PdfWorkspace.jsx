@@ -20,7 +20,7 @@ import {
   classifySignals,
   summarizePageClassifications,
 } from "@/lib/pdf/pageClassifier";
-import { exportSplitPdfs } from "@/lib/pdf/pdfExporter";
+import { exportCustomPagesPdf, exportSplitPdfs } from "@/lib/pdf/pdfExporter";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { Button } from "@/components/ui/button";
 import FileUploader from "@/components/FileUploader";
@@ -52,6 +52,8 @@ export default function PdfWorkspace() {
   const [canReturnToReview, setCanReturnToReview] = useState(false);
   const [exporting, setExporting] = useState(false);
   const [exportResult, setExportResult] = useState(null);
+  const [customExporting, setCustomExporting] = useState(false);
+  const [customExportResult, setCustomExportResult] = useState(null);
   const [thumbnailVersion, setThumbnailVersion] = useState(0);
 
   const pdfSessionRef = useRef(null);
@@ -60,10 +62,15 @@ export default function PdfWorkspace() {
   const rawSignalsRef = useRef([]);
   const abortControllerRef = useRef(null);
   const exportResultRef = useRef(null);
+  const customExportResultRef = useRef(null);
 
   useEffect(() => {
     exportResultRef.current = exportResult;
   }, [exportResult]);
+
+  useEffect(() => {
+    customExportResultRef.current = customExportResult;
+  }, [customExportResult]);
 
   const cleanupSession = useCallback(async () => {
     if (abortControllerRef.current) {
@@ -73,6 +80,7 @@ export default function PdfWorkspace() {
     const session = pdfSessionRef.current;
     const queue = renderQueueRef.current;
     const currentExport = exportResultRef.current;
+    const currentCustomExport = customExportResultRef.current;
     pdfSessionRef.current = null;
     renderQueueRef.current = null;
     rawSignalsRef.current = [];
@@ -80,7 +88,7 @@ export default function PdfWorkspace() {
     await cleanupAllResources({
       pdfSession: session,
       thumbnailUrls: thumbnailUrlsRef.current,
-      exportResult: currentExport,
+      exportResult: currentExport ? { ...currentExport, customPdf: currentCustomExport } : { customPdf: currentCustomExport },
       renderQueue: queue,
     });
   }, []);
@@ -100,6 +108,8 @@ export default function PdfWorkspace() {
     setCanReturnToReview(false);
     setExporting(false);
     setExportResult(null);
+    setCustomExporting(false);
+    setCustomExportResult(null);
     setThumbnailVersion((v) => v + 1);
     setWorkflowState(WORKFLOW_STATES.EMPTY);
   }, [cleanupSession]);
@@ -141,6 +151,8 @@ export default function PdfWorkspace() {
       setPreviewPageNumber(null);
       setExporting(false);
       setExportResult(null);
+      setCustomExporting(false);
+      setCustomExportResult(null);
       setErrorMessage("");
       setCanReturnToReview(false);
       setWorkflowState(WORKFLOW_STATES.LOADING_PDF);
@@ -415,6 +427,50 @@ export default function PdfWorkspace() {
     }
   }, [file, pages, clearExistingExportUrls, t.error.fallback]);
 
+  const handleTriggerCustomExport = useCallback(
+    async (pageNumbers) => {
+      if (!file || pages.length === 0 || !pageNumbers?.length) return null;
+
+      if (customExportResultRef.current?.url) {
+        revokeBlobUrl(customExportResultRef.current.url);
+        setCustomExportResult(null);
+      }
+
+      const controller = new AbortController();
+      abortControllerRef.current = controller;
+      setCustomExporting(true);
+
+      try {
+        const result = await exportCustomPagesPdf({
+          sourceFile: file,
+          originalFilename: file.name,
+          pageNumbers,
+          totalPages: pages.length,
+          signal: controller.signal,
+        });
+
+        if (controller.signal.aborted) {
+          revokeBlobUrl(result.url);
+          return null;
+        }
+
+        setCustomExportResult(result);
+        return result;
+      } catch (err) {
+        if (err?.code === "CANCELLED" || controller.signal.aborted) {
+          return null;
+        }
+        setCanReturnToReview(true);
+        setErrorMessage(err?.message || t.error.fallback);
+        setWorkflowState(WORKFLOW_STATES.ERROR);
+        return null;
+      } finally {
+        setCustomExporting(false);
+      }
+    },
+    [file, pages.length, t.error.fallback]
+  );
+
   const thumbnailMapSnapshot = useMemo(() => {
     void thumbnailVersion;
     return new Map(thumbnailUrlsRef.current);
@@ -538,10 +594,14 @@ export default function PdfWorkspace() {
           <DownloadPanel
             filename={file?.name || "document.pdf"}
             pages={pages}
+            selectedPages={selectedPages}
             summary={summary}
             exportResult={exportResult}
+            customExportResult={customExportResult}
             exporting={exporting}
+            customExporting={customExporting}
             onTriggerExport={handleTriggerExport}
+            onTriggerCustomExport={handleTriggerCustomExport}
             onPreviewPage={setPreviewPageNumber}
           />
 

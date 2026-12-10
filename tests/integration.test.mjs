@@ -6,7 +6,7 @@ import { PDFDocument } from "pdf-lib";
 import { CLASSIFICATIONS } from "@/lib/constants/appConfig.js";
 import { loadPdfDocument, PdfLoadError } from "@/lib/pdf/pdfLoader.js";
 import { analyzeAndClassifyPage } from "@/lib/pdf/pageClassifier.js";
-import { exportSplitPdfs } from "@/lib/pdf/pdfExporter.js";
+import { exportCustomPagesPdf, exportSplitPdfs } from "@/lib/pdf/pdfExporter.js";
 import {
   createBwTextOnlyPdf,
   createColoredTextPdf,
@@ -206,4 +206,21 @@ test("8. Large 40-page PDF preserves exact ascending page serials across both ex
     exported.bwPdf.pageNumbers,
     Array.from({ length: 20 }, (_, i) => (i + 1) * 2)
   );
+});
+
+test("9. Custom PDF export extracts exact selected page numbers preserving content and order", async () => {
+  const bytes = await createLabReportMixedPagesPdf();
+  const custom = await exportCustomPagesPdf({
+    sourceFile: bytes,
+    originalFilename: "CSE_Lab_Report.pdf",
+    pageNumbers: [5, 2, 4],
+    totalPages: 5,
+  });
+
+  assert.equal(custom.filename, "CSE_Lab_Report_custom-pages.pdf");
+  assert.equal(custom.pageCount, 3);
+  assert.deepEqual(custom.pageNumbers, [2, 4, 5]);
+
+  const loaded = await PDFDocument.load(custom.bytes);
+  assert.equal(loaded.getPageCount(), 3);
 });

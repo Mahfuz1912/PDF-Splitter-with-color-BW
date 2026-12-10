@@ -75,6 +75,7 @@ export default function FileUploader({ onFileAccepted }) {
           <span>{checking ? t.uploader.checking : t.uploader.browse}</span>
         </Button>
         <p className="mt-4 text-xs text-muted-foreground">{t.uploader.hint}</p>
+        <p className="mt-1.5 max-w-md text-[11px] text-muted-foreground/85">{t.uploader.wordTip}</p>
       </div>
       <div aria-live="polite">
         {error && (

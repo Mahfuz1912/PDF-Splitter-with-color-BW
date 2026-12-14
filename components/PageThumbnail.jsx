@@ -106,24 +106,26 @@ export default function PageThumbnail({
     <article
       ref={cardRef}
       className={cn(
-        "flex flex-col rounded-xl border bg-surface transition-colors",
-        selected ? "border-primary ring-2 ring-primary/30" : "hover:border-primary/40"
+        "flex flex-col overflow-hidden rounded-2xl border bg-surface shadow-soft transition-all duration-150",
+        selected
+          ? "border-primary ring-2 ring-primary/30"
+          : "border-border/80 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-elevated"
       )}
     >
-      <div className="flex items-center justify-between gap-2 border-b px-3 py-2">
+      <div className="flex items-center justify-between gap-2 border-b border-border/70 bg-surface-subtle/50 px-3 py-2.5">
         <button
           type="button"
           onClick={() => onToggleSelect(page.pageNumber)}
           aria-pressed={selected}
           aria-label={`Select page ${page.pageNumber}`}
-          className="flex items-center gap-2 rounded-md py-0.5 text-left text-xs font-medium hover:text-primary"
+          className="flex items-center gap-2 rounded-md py-0.5 text-left text-xs font-semibold hover:text-primary"
         >
           <span
             className={cn(
               "flex h-4 w-4 items-center justify-center rounded border transition-colors",
               selected
                 ? "border-primary bg-primary text-primary-foreground"
-                : "border-muted-foreground/50 bg-background"
+                : "border-muted-foreground/50 bg-surface"
             )}
           >
             {selected && <Check className="h-3 w-3" aria-hidden="true" />}
@@ -138,7 +140,7 @@ export default function PageThumbnail({
 
         {page.manuallyChanged && (
           <span
-            className="inline-flex items-center gap-1 rounded-full bg-muted px-2 py-0.5 text-[10px] font-medium text-foreground"
+            className="inline-flex items-center gap-1 rounded-full border border-border/70 bg-surface px-2 py-0.5 text-[10px] font-medium text-foreground"
             title={t.card.manual}
           >
             <Pencil className="h-2.5 w-2.5" aria-hidden="true" />
@@ -147,21 +149,21 @@ export default function PageThumbnail({
         )}
       </div>
 
-      <div className="group relative flex aspect-[3/4] w-full items-center justify-center overflow-hidden bg-muted/60 p-2.5">
+      <div className="pdf-mat-bg group relative flex aspect-[3/4] w-full items-center justify-center overflow-hidden p-3">
         {thumbnailUrl ? (
           <button
             type="button"
             onClick={() => onPreview(page.pageNumber)}
-            className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-md focus-visible:ring-2"
+            className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-lg focus-visible:ring-2"
             aria-label={`${t.card.preview} ${t.card.page(page.pageNumber)}`}
           >
             <img
               src={thumbnailUrl}
               alt={`${t.card.page(page.pageNumber)}`}
-              className="max-h-full max-w-full rounded border bg-white object-contain shadow-sm"
+              className="max-h-full max-w-full rounded-md border border-black/10 bg-white object-contain shadow-md"
               loading="lazy"
             />
-            <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-md bg-background/90 px-2 py-1 text-[11px] font-medium text-foreground opacity-90 shadow-sm transition-opacity sm:opacity-0 sm:group-hover:opacity-100">
+            <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-lg border border-border/80 bg-surface/95 px-2.5 py-1 text-[11px] font-semibold text-foreground opacity-90 shadow-sm backdrop-blur transition-opacity sm:opacity-0 sm:group-hover:opacity-100">
               <Expand className="h-3 w-3" aria-hidden="true" />
               <span>{t.card.preview}</span>
             </span>
@@ -183,7 +185,7 @@ export default function PageThumbnail({
         <div className="flex items-center justify-between gap-2">
           <ClassificationBadge classification={page.classification} />
           <span
-            className="text-[11px] tabular-nums text-muted-foreground"
+            className="text-[11px] font-medium tabular-nums text-muted-foreground"
             title={page.reasons?.join(" · ") || ""}
           >
             {page.manuallyChanged ? t.card.override : t.card.conf(confidencePercent)}

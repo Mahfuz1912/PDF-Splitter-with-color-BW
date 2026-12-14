@@ -17,18 +17,24 @@ export default function ThemeToggle() {
     const next = !dark;
     setDark(next);
     document.documentElement.classList.toggle("dark", next);
-    try { localStorage.setItem("theme", next ? "dark" : "light"); } catch {}
+    try {
+      localStorage.setItem("theme", next ? "dark" : "light");
+    } catch {}
   }
 
   return (
     <Button
-      variant="ghost"
+      variant="outline"
       size="icon"
       onClick={toggle}
       aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
-      className="text-slate-200 hover:bg-slate-800 hover:text-white"
+      className="h-9 w-9 rounded-xl border-border/80 bg-surface-subtle/80 text-foreground shadow-none hover:bg-muted"
     >
-      {mounted && dark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+      {mounted && dark ? (
+        <Sun className="h-4 w-4 text-amber-400" aria-hidden="true" />
+      ) : (
+        <Moon className="h-4 w-4 text-slate-700 dark:text-slate-200" aria-hidden="true" />
+      )}
     </Button>
   );
 }

@@ -98,7 +98,7 @@ export default function PDFPreview({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="flex max-h-[94vh] w-full max-w-6xl flex-col overflow-hidden rounded-xl border bg-background shadow-xl">
+      <div className="flex max-h-[94vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-border/80 bg-background shadow-2xl">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b bg-surface px-3 py-2.5 sm:px-5 sm:py-3">
           <div className="flex flex-wrap items-center gap-2.5">
             <h2 className="text-sm font-semibold sm:text-base">

@@ -36,16 +36,16 @@ function SerialListBox({
 
   const boxStyle =
     accent === "color"
-      ? "border-rose-200 bg-rose-50/50 dark:border-rose-500/30 dark:bg-rose-950/20"
-      : "border-slate-200 bg-slate-50/70 dark:border-slate-700 dark:bg-slate-900/50";
+      ? "border-rose-200/90 bg-rose-50/45 dark:border-rose-500/30 dark:bg-rose-950/20"
+      : "border-slate-200/90 bg-surface-subtle/70 dark:border-slate-700/80 dark:bg-slate-900/55";
 
   const chipStyle =
     accent === "color"
-      ? "border-rose-300/80 bg-white text-rose-700 hover:bg-rose-100 dark:border-rose-500/40 dark:bg-rose-950/60 dark:text-rose-200 dark:hover:bg-rose-900/60"
-      : "border-slate-300/80 bg-white text-slate-800 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700";
+      ? "border-rose-300/80 bg-white text-rose-700 hover:border-rose-400 hover:bg-rose-100 dark:border-rose-500/40 dark:bg-rose-950/60 dark:text-rose-200 dark:hover:bg-rose-900/60"
+      : "border-slate-300/80 bg-white text-slate-800 hover:border-slate-400 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700";
 
   return (
-    <div className={`rounded-lg border p-3 ${boxStyle}`}>
+    <div className={`rounded-xl border p-3.5 ${boxStyle}`}>
       <div className="flex items-center justify-between gap-2 text-xs">
         <div className="min-w-0">
           <p className="font-semibold text-foreground">{title}</p>
@@ -53,13 +53,13 @@ function SerialListBox({
             {filename}
           </p>
         </div>
-        <span className="shrink-0 rounded-md border bg-background px-2 py-0.5 text-[11px] font-medium tabular-nums text-foreground">
+        <span className="shrink-0 rounded-lg border bg-surface px-2.5 py-1 text-[11px] font-semibold tabular-nums text-foreground">
           {t.exportPanel.pagesCount(pageNumbers.length)}
           {fileInfo?.size > 0 ? ` · ${formatFileSize(fileInfo.size)}` : ""}
         </span>
       </div>
 
-      <div className="mt-2.5 border-t border-border/60 pt-2">
+      <div className="mt-3 border-t border-border/60 pt-2.5">
         <div className="flex items-center justify-between gap-2">
           <span className="text-[11px] font-medium text-muted-foreground">
             {t.exportPanel.serials}
@@ -68,7 +68,7 @@ function SerialListBox({
             <button
               type="button"
               onClick={() => setExpanded((v) => !v)}
-              className="text-[11px] font-medium text-primary hover:underline"
+              className="text-[11px] font-semibold text-primary hover:underline"
             >
               {expanded ? t.exportPanel.showLess : t.exportPanel.showAll(pageNumbers.length)}
             </button>
@@ -76,13 +76,13 @@ function SerialListBox({
         </div>
 
         {pageNumbers.length > 0 ? (
-          <div className="mt-1.5 flex flex-wrap gap-1.5">
+          <div className="mt-2 flex flex-wrap gap-1.5">
             {visibleNumbers.map((num) => (
               <button
                 key={num}
                 type="button"
                 onClick={() => onClickPage?.(num)}
-                className={`inline-flex min-w-[1.75rem] items-center justify-center rounded border px-1.5 py-0.5 text-[11px] font-medium tabular-nums transition-colors ${chipStyle}`}
+                className={`inline-flex min-w-[1.85rem] items-center justify-center rounded-md border px-1.5 py-0.5 text-[11px] font-semibold tabular-nums transition-all hover:-translate-y-0.5 ${chipStyle}`}
                 title={`${t.card.page(num)}`}
               >
                 {num}
@@ -92,7 +92,7 @@ function SerialListBox({
               <button
                 type="button"
                 onClick={() => setExpanded(true)}
-                className="inline-flex items-center rounded border border-dashed px-2 py-0.5 text-[11px] text-muted-foreground hover:text-foreground"
+                className="inline-flex items-center rounded-md border border-dashed px-2 py-0.5 text-[11px] font-medium text-muted-foreground hover:text-foreground"
               >
                 +{pageNumbers.length - INITIAL_SERIAL_LIMIT}
               </button>
@@ -183,22 +183,24 @@ export default function DownloadPanel({
   }
 
   return (
-    <div className="space-y-4 rounded-xl border bg-surface p-4 shadow-sm sm:p-5">
+    <div className="space-y-4 rounded-2xl border border-border/80 bg-surface p-4 shadow-soft sm:p-5">
       <div>
         <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-2">
-            <Download className="h-4 w-4 text-primary" aria-hidden="true" />
-            <h3 className="text-sm font-semibold sm:text-base">{t.exportPanel.title}</h3>
+          <div className="flex items-center gap-2.5">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
+              <Download className="h-4 w-4" aria-hidden="true" />
+            </span>
+            <h3 className="text-sm font-bold sm:text-base">{t.exportPanel.title}</h3>
           </div>
           {exporting && (
-            <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
               <Loader2 className="h-3.5 w-3.5 animate-spin text-primary" aria-hidden="true" />
               <span>{t.exportPanel.preparing}</span>
             </span>
           )}
         </div>
 
-        <div className="mt-3.5 grid gap-2.5 sm:grid-cols-3">
+        <div className="mt-4 grid gap-2.5 sm:grid-cols-3">
           <Button
             variant="bw"
             size="md"
@@ -258,12 +260,12 @@ export default function DownloadPanel({
       </div>
 
       {/* Custom Page Range Download */}
-      <div className="rounded-lg border bg-background p-3.5 sm:p-4">
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+      <div className="rounded-xl border border-border/80 bg-surface-subtle/60 p-4">
+        <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="flex items-center gap-2">
               <FileOutput className="h-4 w-4 text-primary" aria-hidden="true" />
-              <h4 className="text-xs font-semibold sm:text-sm">{t.exportPanel.customTitle}</h4>
+              <h4 className="text-xs font-bold sm:text-sm">{t.exportPanel.customTitle}</h4>
             </div>
             <p className="mt-0.5 text-xs text-muted-foreground">{t.exportPanel.customSubtitle}</p>
           </div>
@@ -309,7 +311,7 @@ export default function DownloadPanel({
             onChange={(e) => setCustomRangeInput(e.target.value)}
             placeholder={t.exportPanel.customPlaceholder}
             aria-label={t.exportPanel.customTitle}
-            className="h-10 flex-1 rounded-lg border bg-surface px-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary"
+            className="h-10 flex-1 rounded-xl border bg-surface px-3.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary sm:h-11"
           />
           <Button
             variant="primary"
@@ -336,7 +338,7 @@ export default function DownloadPanel({
         )}
 
         {!parsedCustom.error && (parsedCustom.pageNumbers.length > 0 || customExportResult) && (
-          <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted-foreground">
+          <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted-foreground">
             <span className="truncate">
               {customPagesFilename}
               {parsedCustom.pageNumbers.length > 0
@@ -344,7 +346,7 @@ export default function DownloadPanel({
                 : ""}
             </span>
             {customExportResult?.size > 0 && (
-              <span className="font-medium text-emerald-700 dark:text-emerald-300">
+              <span className="font-semibold text-emerald-700 dark:text-emerald-300">
                 {t.exportPanel.customOutputInfo(
                   customExportResult.pageCount,
                   formatFileSize(customExportResult.size)

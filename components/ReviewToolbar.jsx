@@ -23,30 +23,31 @@ export default function ReviewToolbar({
       id: FILTER_OPTIONS.ALL,
       label: t.toolbar.all,
       count: summary.totalPages,
-      activeClass: "border-primary bg-primary text-primary-foreground",
+      activeClass: "border-primary bg-primary text-primary-foreground shadow-sm",
     },
     {
       id: FILTER_OPTIONS.COLOR,
       label: t.toolbar.color,
       count: summary.colorCount,
-      activeClass: "border-rose-600 bg-rose-600 text-white",
+      activeClass: "border-rose-600 bg-rose-600 text-white shadow-sm",
     },
     {
       id: FILTER_OPTIONS.BW,
       label: t.toolbar.bw,
       count: summary.bwCount,
-      activeClass: "border-slate-800 bg-slate-800 text-white dark:border-slate-200 dark:bg-slate-200 dark:text-slate-950",
+      activeClass:
+        "border-slate-900 bg-slate-900 text-white shadow-sm dark:border-slate-100 dark:bg-slate-100 dark:text-slate-950",
     },
     {
       id: FILTER_OPTIONS.REVIEW,
       label: t.toolbar.review,
       count: summary.reviewCount,
-      activeClass: "border-amber-600 bg-amber-600 text-white",
+      activeClass: "border-amber-600 bg-amber-600 text-white shadow-sm",
     },
   ];
 
   return (
-    <div className="flex flex-col gap-3 rounded-xl border bg-surface p-3.5 sm:p-4">
+    <div className="flex flex-col gap-3 rounded-2xl border border-border/80 bg-surface p-3.5 shadow-soft sm:p-4">
       <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter pages by print type">
         {filters.map((f) => {
           const active = activeFilter === f.id;
@@ -58,17 +59,17 @@ export default function ReviewToolbar({
               aria-selected={active}
               onClick={() => onFilterChange(f.id)}
               className={cn(
-                "inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors sm:text-sm",
+                "inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-all sm:text-sm",
                 active
                   ? f.activeClass
-                  : "bg-background text-muted-foreground hover:bg-muted hover:text-foreground"
+                  : "bg-surface-subtle/70 text-muted-foreground hover:bg-muted hover:text-foreground"
               )}
             >
               <span>{f.label}</span>
               <span
                 className={cn(
                   "rounded-full px-1.5 py-0.5 text-[11px] tabular-nums leading-none",
-                  active ? "bg-white/20 text-current" : "bg-muted text-foreground"
+                  active ? "bg-white/20 text-current dark:bg-black/15" : "bg-surface text-foreground"
                 )}
               >
                 {f.count}
@@ -78,7 +79,7 @@ export default function ReviewToolbar({
         })}
       </div>
 
-      <div className="flex flex-col gap-2 border-t pt-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-2 border-t border-border/70 pt-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap items-center gap-2">
           <Button
             variant="outline"
@@ -99,7 +100,7 @@ export default function ReviewToolbar({
             <span>{t.toolbar.deselectAll}</span>
           </Button>
           {selectedCount > 0 && (
-            <span className="text-xs font-medium text-primary">
+            <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-primary">
               {t.toolbar.selectedCount(selectedCount)}
             </span>
           )}

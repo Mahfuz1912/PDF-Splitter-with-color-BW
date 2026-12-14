@@ -19,11 +19,11 @@ export default function ProcessingProgress({
     <div
       role="status"
       aria-live="polite"
-      className="rounded-xl border bg-surface p-6 text-left sm:p-8"
+      className="rounded-2xl border border-border/80 bg-surface p-6 text-left shadow-soft sm:p-7"
     >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-start gap-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+        <div className="flex items-start gap-3.5">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 text-primary">
             <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
           </span>
           <div>
@@ -43,20 +43,22 @@ export default function ProcessingProgress({
         <div className="h-2.5 w-full overflow-hidden rounded-full bg-muted">
           {clampedPercent !== null ? (
             <div
-              className="h-full rounded-full bg-primary transition-all duration-200"
+              className="h-full rounded-full bg-gradient-to-r from-primary via-blue-500 to-emerald-500 transition-all duration-200"
               style={{ width: `${clampedPercent}%` }}
             />
           ) : (
             <div className="h-full w-1/3 animate-pulse rounded-full bg-primary/70" />
           )}
         </div>
-        <div className="mt-2 flex items-center justify-between text-xs text-muted-foreground">
+        <div className="mt-2.5 flex items-center justify-between text-xs font-medium text-muted-foreground">
           <span>
             {typeof current === "number" && typeof total === "number" && total > 0
               ? t.progress.pageOf(current, total)
               : t.progress.preparing}
           </span>
-          <span>{clampedPercent !== null ? `${clampedPercent}%` : ""}</span>
+          <span className="tabular-nums text-foreground">
+            {clampedPercent !== null ? `${clampedPercent}%` : ""}
+          </span>
         </div>
       </div>
     </div>

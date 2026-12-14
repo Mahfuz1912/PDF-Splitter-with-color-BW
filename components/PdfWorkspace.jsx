@@ -486,26 +486,30 @@ export default function PdfWorkspace() {
   if (workflowState === WORKFLOW_STATES.EMPTY) {
     return (
       <>
-        <div className="mx-auto max-w-2xl text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border bg-surface px-3.5 py-1 text-xs font-medium text-muted-foreground shadow-sm">
+        <div className="mx-auto max-w-3xl text-center">
+          <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-surface/90 px-3.5 py-1.5 text-xs font-medium text-foreground shadow-sm backdrop-blur">
+            <span className="relative flex h-2 w-2" aria-hidden="true">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+            </span>
             <ShieldCheck className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
             <span>{t.hero.badge}</span>
           </div>
 
-          <h1 className="mt-5 text-balance text-4xl font-semibold tracking-tight sm:text-5xl">
+          <h1 className="mt-6 text-balance text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-[3.35rem] lg:leading-[1.12]">
             {t.hero.title}
           </h1>
-          <p className="mx-auto mt-4 max-w-xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
+          <p className="mx-auto mt-4 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
             {t.hero.subtitle}
           </p>
 
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5 text-xs font-medium">
-            <span className="inline-flex items-center gap-2 rounded-full border border-rose-500/30 bg-rose-500/10 px-3 py-1 text-rose-700 dark:border-rose-400/30 dark:bg-rose-500/15 dark:text-rose-300">
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5 text-xs font-medium">
+            <span className="inline-flex items-center gap-2 rounded-full border border-rose-500/30 bg-rose-500/10 px-3.5 py-1.5 text-rose-700 shadow-sm dark:border-rose-400/30 dark:bg-rose-500/15 dark:text-rose-300">
               <span className="h-2 w-2 rounded-full bg-rose-600 dark:bg-rose-400" aria-hidden="true" />
               {t.hero.colorPill}
             </span>
-            <span className="inline-flex items-center gap-2 rounded-full border bg-surface px-3 py-1 text-foreground">
-              <span className="h-2 w-2 rounded-full bg-slate-800 dark:bg-slate-300" aria-hidden="true" />
+            <span className="inline-flex items-center gap-2 rounded-full border border-border/80 bg-surface px-3.5 py-1.5 text-foreground shadow-sm">
+              <span className="h-2 w-2 rounded-full bg-slate-800 dark:bg-slate-200" aria-hidden="true" />
               {t.hero.bwPill}
             </span>
           </div>

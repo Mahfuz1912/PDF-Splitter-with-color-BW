@@ -3,19 +3,82 @@
 @tailwind utilities;
 
 :root {
-  --background: 210 40% 98%; --surface: 0 0% 100%; --muted: 214 32% 95%;
-  --foreground: 222 47% 11%; --muted-foreground: 215 16% 40%;
-  --border: 214 32% 89%; --primary: 221 83% 48%; --primary-foreground: 0 0% 100%; --destructive: 0 72% 45%;
+  --background: 210 38% 98%;
+  --surface: 0 0% 100%;
+  --surface-subtle: 214 32% 96%;
+  --muted: 214 30% 94%;
+  --foreground: 222 47% 11%;
+  --muted-foreground: 215 16% 42%;
+  --border: 214 28% 88%;
+  --primary: 221 83% 50%;
+  --primary-foreground: 0 0% 100%;
+  --destructive: 0 74% 48%;
 }
+
 .dark {
-  --background: 222 30% 9%; --surface: 222 26% 13%; --muted: 222 24% 17%;
-  --foreground: 210 40% 96%; --muted-foreground: 215 20% 70%;
-  --border: 222 20% 22%; --primary: 217 91% 62%; --primary-foreground: 222 47% 8%; --destructive: 0 84% 68%;
+  --background: 224 38% 7%;
+  --surface: 223 32% 11%;
+  --surface-subtle: 223 28% 14%;
+  --muted: 222 25% 17%;
+  --foreground: 210 40% 97%;
+  --muted-foreground: 215 20% 68%;
+  --border: 222 22% 20%;
+  --primary: 217 91% 62%;
+  --primary-foreground: 222 47% 8%;
+  --destructive: 0 84% 66%;
 }
+
 @layer base {
-  * { @apply border-border; }
-  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
-  body { @apply bg-background text-foreground antialiased; overflow-x: hidden; }
-  :focus-visible { @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-background; }
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.25rem;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary/20 selection:text-foreground;
+    overflow-x: hidden;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-background;
+  }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+
+/* Subtle architectural grid for hero backdrop — 100% pure CSS, zero external assets */
+.hero-grid-bg {
+  background-image:
+    linear-gradient(to right, hsl(var(--border) / 0.45) 1px, transparent 1px),
+    linear-gradient(to bottom, hsl(var(--border) / 0.45) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.dark .hero-grid-bg {
+  background-image:
+    linear-gradient(to right, hsl(var(--border) / 0.35) 1px, transparent 1px),
+    linear-gradient(to bottom, hsl(var(--border) / 0.35) 1px, transparent 1px);
+}
+
+/* Paper mat pattern behind PDF page thumbnails */
+.pdf-mat-bg {
+  background-color: hsl(var(--muted) / 0.55);
+  background-image: radial-gradient(hsl(var(--foreground) / 0.08) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -59,6 +59,9 @@ export const metadata = {
       "max-video-preview": -1,
     },
   },
+  verification: {
+    google: "0klWc7PmXJgnnK9Ge_p11f1jr7BHg8UYwSJY97qlJ7o",
+  },
 };
 
 export const viewport = {
